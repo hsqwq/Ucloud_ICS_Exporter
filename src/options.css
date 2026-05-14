@@ -76,6 +76,11 @@ select {
   padding: 0 10px;
 }
 
+input[readonly] {
+  background: #f1f5f9;
+  color: #64748b;
+}
+
 button {
   padding: 0 14px;
   cursor: pointer;

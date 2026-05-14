@@ -3,6 +3,8 @@ const statusNode = document.querySelector("#status");
 
 loadSettings();
 
+form.elements.allDayEvent.addEventListener("change", updateScheduleFields);
+
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
   try {
@@ -29,6 +31,8 @@ async function loadSettings() {
       field.value = value ?? "";
     }
   }
+
+  updateScheduleFields();
 }
 
 async function saveSettings() {
@@ -37,10 +41,16 @@ async function saveSettings() {
     settings[checkbox.name] = checkbox.checked;
   }
 
+  settings.eventDurationMinutes = Number(settings.eventDurationMinutes || 30);
   settings.reminderMinutesBeforeStart = Number(settings.reminderMinutesBeforeStart || 60);
 
   const result = await chrome.runtime.sendMessage({ type: "SAVE_SETTINGS", settings });
   if (!result.ok) throw new Error(result.error || "保存失败。");
+}
+
+function updateScheduleFields() {
+  const durationField = form.elements.eventDurationMinutes;
+  durationField.readOnly = form.elements.allDayEvent.checked;
 }
 
 function setStatus(message, isError = false) {

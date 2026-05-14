@@ -1,4 +1,6 @@
 export const DEFAULT_SETTINGS = {
+  allDayEvent: true,
+  eventDurationMinutes: 30,
   reminderMinutesBeforeStart: 60,
   eventSubjectPrefix: "作业",
   selectorMode: "auto",

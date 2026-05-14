@@ -26,6 +26,7 @@
     const due = new Date(task.dueAt);
     const prefix = settings.eventSubjectPrefix ? `${settings.eventSubjectPrefix}: ` : "";
     const descriptionParts = [task.course, task.description].filter(Boolean);
+    const isAllDay = settings.allDayEvent !== false;
 
     if (settings.includeSourceUrl && task.url) {
       descriptionParts.push(`来源: ${task.url}`);
@@ -34,12 +35,27 @@
     const lines = [
       "BEGIN:VEVENT",
       `UID:${escapeIcsText(task.id || stableTaskId(task))}@auto-sync-cal.local`,
-      `DTSTAMP:${formatUtc(now)}`,
-      `DTSTART;VALUE=DATE:${formatDateValue(due)}`,
-      `DTEND;VALUE=DATE:${formatDateValue(addDays(due, 1))}`,
+      `DTSTAMP:${formatUtc(now)}`
+    ];
+
+    if (isAllDay) {
+      lines.push(
+        `DTSTART;VALUE=DATE:${formatDateValue(due)}`,
+        `DTEND;VALUE=DATE:${formatDateValue(addDays(due, 1))}`
+      );
+    } else {
+      const duration = Number(settings.eventDurationMinutes) || 30;
+      const start = new Date(due.getTime() - duration * 60_000);
+      lines.push(
+        `DTSTART:${formatUtc(start)}`,
+        `DTEND:${formatUtc(due)}`
+      );
+    }
+
+    lines.push(
       `SUMMARY:${escapeIcsText(`${prefix}${task.title}`)}`,
       `DESCRIPTION:${escapeIcsText(descriptionParts.join("\n") || "由教学平台导出生成。")}`
-    ];
+    );
 
     const reminderMinutes = Number(settings.reminderMinutesBeforeStart);
     if (Number.isFinite(reminderMinutes) && reminderMinutes > 0) {

@@ -39,6 +39,27 @@ test("generates a valid calendar with one event", () => {
   assert.match(content, /来源: https:\/\/ucloud\.bupt\.edu\.cn/);
 });
 
+test("generates timed events when all-day mode is off", () => {
+  const content = ics.generateIcs([
+    {
+      id: "task-2",
+      title: "OS8-Virtual Memory",
+      dueAt: "2026-06-07T15:59:00.000Z",
+      description: "2026-06-07 23:59截止"
+    }
+  ], {
+    allDayEvent: false,
+    eventDurationMinutes: 45,
+    reminderMinutesBeforeStart: 15
+  });
+
+  assert.match(content, /DTSTART:20260607T151400Z/);
+  assert.match(content, /DTEND:20260607T155900Z/);
+  assert.doesNotMatch(content, /DTSTART;VALUE=DATE/);
+  assert.doesNotMatch(content, /DTEND;VALUE=DATE/);
+  assert.match(content, /TRIGGER:-PT15M/);
+});
+
 test("escapes reserved ICS text characters", () => {
   assert.equal(ics.escapeIcsText("a,b;c\\d\nx"), "a\\,b\\;c\\\\d\\nx");
 });

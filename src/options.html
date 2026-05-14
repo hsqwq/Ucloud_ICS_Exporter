@@ -19,6 +19,14 @@
             日历名称
             <input name="calendarName" placeholder="教学平台待办">
           </label>
+          <label class="checkbox">
+            <input name="allDayEvent" type="checkbox">
+            导出为全天日程
+          </label>
+          <label>
+            普通日程时长（分钟）
+            <input name="eventDurationMinutes" type="number" min="5" step="5">
+          </label>
           <label>
             提前提醒（分钟）
             <input name="reminderMinutesBeforeStart" type="number" min="0" step="5">
