@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Ucloud ICS Exporter",
+  "description": "从教学云平台抓取作业待办，并导出为可导入日历软件的 ICS 文件。",
+  "version": "0.1.0",
+  "permissions": ["activeTab", "storage"],
+  "action": {
+    "default_popup": "src/popup.html",
+    "default_title": "导出教学待办日历"
+  },
+  "background": {
+    "service_worker": "src/background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["src/parser.js", "src/contentScript.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_page": "src/options.html"
+}

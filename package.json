@@ -1,0 +1,10 @@
+{
+  "name": "auto-sync-cal",
+  "version": "0.1.0",
+  "private": true,
+  "description": "从教学平台抓取作业待办，并导出为 ICS 日历文件的浏览器扩展。",
+  "scripts": {
+    "test": "node --test"
+  },
+  "devDependencies": {}
+}

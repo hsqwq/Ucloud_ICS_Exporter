@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>同步作业</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>作业同步</h1>
+        <button id="openOptions" type="button" title="设置">设置</button>
+      </header>
+
+      <section class="actions">
+        <button id="collect" type="button">抓取当前页面</button>
+        <button id="sync" type="button" disabled>下载 .ics</button>
+      </section>
+
+      <p id="status" class="status">打开教学平台页面后点击抓取。</p>
+      <ol id="taskList" class="task-list"></ol>
+    </main>
+    <script src="ics.js"></script>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

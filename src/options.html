@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>教学待办日历导出设置</title>
+    <link rel="stylesheet" href="options.css">
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>导出设置</h1>
+      </header>
+
+      <form id="settingsForm">
+        <section>
+          <h2>日程</h2>
+          <label>
+            日历名称
+            <input name="calendarName" placeholder="教学平台待办">
+          </label>
+          <label>
+            提前提醒（分钟）
+            <input name="reminderMinutesBeforeStart" type="number" min="0" step="5">
+          </label>
+          <label>
+            标题前缀
+            <input name="eventSubjectPrefix">
+          </label>
+          <label class="checkbox">
+            <input name="includeSourceUrl" type="checkbox">
+            写入来源链接
+          </label>
+        </section>
+
+        <section>
+          <h2>页面抓取</h2>
+          <label>
+            抓取模式
+            <select name="selectorMode">
+              <option value="auto">自动识别</option>
+              <option value="custom">自定义 CSS 选择器</option>
+            </select>
+          </label>
+          <label>
+            待办条目选择器
+            <input name="itemSelector" placeholder=".todo-item">
+          </label>
+          <label>
+            标题选择器
+            <input name="titleSelector" placeholder=".title">
+          </label>
+          <label>
+            截止时间选择器
+            <input name="dueSelector" placeholder=".deadline">
+          </label>
+        </section>
+
+        <footer>
+          <button type="submit">保存设置</button>
+          <span id="status"></span>
+        </footer>
+      </form>
+    </main>
+    <script type="module" src="options.js"></script>
+  </body>
+</html>
